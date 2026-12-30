@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teddy Rescue • The stitching game</title><link rel="stylesheet" href="style.css">
+</head><body class="title">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mute" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="needle" viewBox="0 0 28 28"><path d="M4 24 20 4Q25 0 25 5L4 24Z" fill="#ffdc8f"/><path stroke="#db5447" d="M22 6Q12 0 10 6T18 17T10 26"/></symbol>
+</defs></svg>
+<main id="game" aria-label="Teddy Rescue">
+<canvas id="sky"></canvas><div id="medal" aria-hidden="true"></div><canvas id="shade"></canvas><canvas id="cotton"></canvas><canvas id="scene" aria-label="A teddy bear on a sewing table"></canvas><canvas id="air"></canvas>
+<section id="welcome" aria-label="Teddy Rescue">
+<svg viewBox="0 0 900 900" id="identity" aria-hidden="true">
+ <defs>
+  <path id="curve" d="M0 547 Q450 447 900 547"/>
+  <g id="wordmark"><text text-anchor="middle"><textPath href="#curve" startOffset="50%">Teddy <tspan dx="7">Rescue</tspan></textPath></text></g>
+  <path id="star" d="M0-40 Q3-41 12-17 L38-13 Q45-11 24 6L21 10 26 35Q26 40 0 26Q-24 40-26 35L-21 10Q-44-10-38-13L-12-17Q-4-40 0-40Z"/>
+  <g id="plushStar" stroke-linejoin="round">
+   <use href="#star" fill="#ffc546" stroke="#784026" stroke-width="5"/>
+   <use href="#star" transform="scale(.79)" stroke="#fff3a7" stroke-width="3.5" stroke-dasharray="5 6"/>
+  </g>
+  <path id="heart" d="M0-20C-24-58-86-10 0 43C86-10 24-58 0-20Z"/>
+  <g id="feltHeart"><use href="#heart" fill="#ef554a" stroke="#73271d" stroke-width="5"/><use href="#heart" transform="scale(.79)" stroke="#ffdfb2" stroke-width="3" stroke-dasharray="4 6"/></g>
+ </defs>
+ <g stroke="#fff0be" stroke-dasharray="6 10" stroke-width="3.5">
+ <path d="M260 422C74 400 62 165 147 235C209 302 26 291 177 140"/>
+ <path d="M695 414C848 435 882 192 805 219C744 240 866 309 844 380"/>
+ </g>
+ <g class="ornaments">
+ <use href="#plushStar" transform="translate(191 130) rotate(-16) scale(.9)"/>
+ <use href="#feltHeart" transform="translate(697 147) rotate(17) scale(.99)"/>
+ <use href="#feltHeart" transform="translate(166 354) rotate(-19) scale(.68)"/>
+ <use href="#plushStar" transform="translate(839 360) rotate(19) scale(.59)"/>
+ </g>
+ <g id="logo">
+ <use href="#wordmark" fill="#542818" stroke="#4e2519" stroke-width="27" y="10"/>
+ <use href="#wordmark" fill="#8f4322" stroke="#602c1a" stroke-width="24"/>
+ <use href="#wordmark" fill="#9b5232" stroke="#ae5a30" stroke-width="5" y="6"/>
+ <use href="#wordmark" class="top" fill="#fff4d5" stroke-width="1.5" stroke="#fff5d9"/>
+ </g>
+ <path d="M305 549 Q450 517 595 549" stroke="#fff5cee0" stroke-width="4" stroke-dasharray="7 10"/>
+</svg>
+<button id="start" disabled><svg viewBox="0 0 30 32"><path fill="currentColor" d="M6 5Q6 2 9 4L26 14Q29 16 26 18L9 28Q6 30 6 26Z"/></svg>Play</button>
+<div id="record"><svg viewBox="0 0 30 30"><path d="M8 6H2Q2 14 11 15M22 6H28Q28 14 19 15M15 17V25M9 26H21"/><path fill="currentColor" d="M7 3H23Q23 18 15 18Q7 18 7 3"/></svg>Best <b id="menuBest">0</b></div>
+</section>
+<header>
+<h1>Teddy <em>Rescue</em></h1>
+<div id="streak"><span>Saved <b id="score">0</b></span><span>Best <b id="best">0</b></span></div>
+<div id="stats" class="patch"><span id="life"></span><span id="wave">Practice</span><span id="count"><svg><use href="#needle"/></svg><b>0 / 9</b></span></div>
+<nav><button id="restart" title="Restart streak (R)" aria-label="Restart streak"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button><button id="sound" aria-label="Sound" aria-pressed="true" title="Sound on (M)"><svg><use href="#loud"/></svg></button><button id="help" title="Pause (Esc)" aria-label="Pause and help"><svg viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14"/></svg></button></nav>
+</header>
+<footer id="play">
+<div id="meter" class="patch">
+<svg viewBox="0 0 40 44"><g transform="rotate(-16 20 22)" stroke="#673427" stroke-width="1.7"><rect x="8" y="6" width="24" height="32" fill="#e85c4f"/><path stroke="#ffb696" d="m10 12 20 4m-20 0 20 4m-20 1 20 4m-20 0 20 4m-20 0 20 4"/><rect x="4" y="3" width="32" height="7" rx="3" fill="#ffcd83"/><rect x="4" y="34" width="32" height="7" rx="3" fill="#ffcd83"/></g></svg>
+<div><span id="label">Thread tension</span><div id="bar" role="meter" aria-label="Thread tension" aria-valuemin="0" aria-valuemax="100"><i></i></div></div></div>
+<div id="cue" class="patch"><svg><use href="#needle"/></svg><span id="prompt"></span></div>
+<div id="keys"><kbd>←</kbd> <kbd>→</kbd> Select <kbd>Space</kbd> Stitch</div>
+</footer>
+<div id="celebrate" class="patch" role="status" hidden></div>
+<section hidden id="win" class="patch"><div><h2 id="result"></h2><div id="summary"></div></div><button id="replay">Play again</button></section>
+</main>
+<dialog id="guide" class="patch">
+<h2>Paused</h2>
+<div id="pauseActions"><button id="close" autofocus><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12 6 20Z"/></svg>Resume</button>
+<button id="reset" title="Restart streak (R)" aria-label="Restart streak"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="home" title="Main menu" aria-label="Main menu"><svg viewBox="0 0 24 24"><path d="M2 11L12 2 22 11M5 9V21H10V14H14V21H19V9"/></svg></button></div>
+<div id="tips"><svg><use href="#needle"/></svg>Hold to stitch · Lift to relax</div>
+<label id="song"><input type="checkbox" id="music" checked> Music</label>
+<small id="seed" hidden></small>
+</dialog>
+<section id="failure" hidden><h2>Teddy needs WebGL 2</h2><p id="reason"></p></section>
+<script src="assets/teddy.js"></script><script src="engine.js"></script><script src="cast.js"></script><script src="shrine.js"></script><script src="veins.js"></script><script src="sky.js"></script><script src="effects.js"></script><script src="rules.js"></script><script src="assets/music.js"></script><script src="sound.js"></script><script src="game.js"></script>
+</body></html>
